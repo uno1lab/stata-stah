@@ -1,5 +1,5 @@
 /* stah.ado - Complete Average Hazard (AH) analysis
-   Version 1.1.1
+   Version 1.2.0
 
    Computes the Average Hazard with Survival Weight (AHSW), a summary measure that 
    quantifies the rate of event occurrence over a restricted time period [0, tau].
@@ -780,6 +780,11 @@ end
 // Variance helper using pooled Fbar/Rbar (R-style)
 // var = sum_t [ dH(t) * weight / G(t) ], with dH=D/N, G=N/n_sub
 // => sum_t [ (D/N^2) * weight * n_sub ]
+// For a stratum k, with S_k = S_k(tau) and R_k = R_k(tau) of that stratum,
+//   weight (AH scale)  = ( S_k/Rbar + Fbar*(R_k - R_k(t))/Rbar^2 )^2
+//   weight (log scale) = ( S_k/Fbar + (R_k - R_k(t))/Rbar )^2
+// This is not the one-sample form used in ah_calculate. The two forms agree
+// only when the AH of the stratum equals Fbar/Rbar (corrected in version 1.2.0).
 // --------------------------------------------------
 program __ah_var_given_FRbar, rclass
     version 13
@@ -829,9 +834,13 @@ program __ah_var_given_FRbar, rclass
         gen double `dV' = .
         replace `dV' = __D / (__N^2) if __D > 0 & __N > 0     // dH/G = (D/N^2) * n_sub; we'll multiply by n_sub at the end
 
-        gen double `wU' = ( 1/`rbar' - ( `fbar' * __Rpath) / (`rbar'^2) )^2
+        // S_k(tau) and R_k(tau) of this stratum (rows are sorted by time; the last row is tau)
+        scalar __S_tau_k = __S[_N]
+        scalar __R_tau_k = __Rpath[_N]
+
+        gen double `wU' = ( __S_tau_k/`rbar' + `fbar' * (__R_tau_k - __Rpath) / (`rbar'^2) )^2
         gen double `wX' = .
-        replace `wX'    = ( 1/`fbar' - ( __Rpath / `rbar') )^2 if `fbar' > 0
+        replace `wX'    = ( __S_tau_k/`fbar' + (__R_tau_k - __Rpath) / `rbar' )^2 if `fbar' > 0
 
         gen double `vU' = `dV' * `wU' if `dV' < . & `wU' < .
         gen double `vX' = `dV' * `wX' if `dV' < . & `wX' < .
