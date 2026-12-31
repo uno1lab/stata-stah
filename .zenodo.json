@@ -1,0 +1,49 @@
+{
+  "access_right": "open",
+  "creators": [
+    {
+      "affiliation": "Harvard University",
+      "name": "Xing, Emily",
+      "orcid": "0009-0004-5928-4420"
+    },
+    {
+      "affiliation": "Stanford University",
+      "name": "Tian, Lu",
+      "orcid": "0000-0002-5893-0169"
+    },
+    {
+      "affiliation": "Dana-Farber Cancer Institute",
+      "name": "Uno, Hajime",
+      "orcid": "0000-0003-0622-8471"
+    }
+  ],
+  "description": "Provides a Stata command for survival analysis using the average hazard (AH) with survival weight, an interpretable alternative to conventional hazard ratio-based analysis that does not require the proportional hazards assumption. The command supports one-sample estimation and two-sample comparisons, including unstratified and stratified analyses. Between-group contrasts are summarized by the difference in average hazards (DAH) and the ratio of average hazards (RAH), with corresponding confidence intervals. Stratified analyses are performed using direct standardization with either stratum-size weights or user-specified weights. The underlying statistical methods are described in Uno and Horiguchi (2023) (doi:10.1002/sim.9651) and Qian, Tian, Horiguchi, and Uno (2025) (doi:10.1002/sim.70056). The development of this software was supported by the National Institute of General Medical Sciences of the National Institutes of Health under Award Number R01 GM152499. The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Institutes of Health.",
+  "keywords": [
+    "survival analysis",
+    "average hazard",
+    "average hazard with survival weight",
+    "non-proportional hazards",
+    "treatment effect",
+    "stratified analysis",
+    "direct standardization",
+    "time-to-event outcomes",
+    "Stata"
+  ],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "identifier": "10.1002/sim.9651",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/sim.70056",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ],
+  "title": "stah — Survival analysis using average hazard with survival weight in Stata",
+  "upload_type": "software"
+}
